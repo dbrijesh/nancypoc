@@ -1,0 +1,6 @@
+{
+  "Employee.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\nancypoc\\Employee.Contracts",
+  "Employee.Host, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\nancypoc\\Employee.Host",
+  "Employee.Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\nancypoc\\Employee.Services",
+  "Employee.Tests.Unit, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\nancypoc\\Employee.Tests.Unit"
+}
