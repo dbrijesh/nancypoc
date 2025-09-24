@@ -1,6 +1,6 @@
-# MyEmployeeApi - Nancy Framework REST API
+# MyEmployeeApi - ASP.NET Core REST API
 
-A complete .NET Framework 4.6.1 solution implementing a Nancy 1.4.4 based REST API with JWT authentication, role-based authorization, Dapper SQL Server data access, and StructureMap dependency injection.
+A complete .NET 8 solution implementing an ASP.NET Core REST API with JWT authentication, role-based authorization, Dapper SQL Server data access, and built-in dependency injection.
 
 ## Solution Structure
 
@@ -15,14 +15,13 @@ A complete .NET Framework 4.6.1 solution implementing a Nancy 1.4.4 based REST A
 - **Service/IEmployeeService.cs & EmployeeService.cs**: Employee business logic
 - **AuthService/IJwtTokenService.cs & JwtTokenService.cs**: JWT token generation and validation
 
-### Employee.Host (OWIN Web Project)
-- **Modules/**: Nancy modules for API endpoints
-  - **AuthModule.cs**: Authentication endpoints (`/auth/login`)
-  - **EmployeeModule.cs**: Employee CRUD endpoints (`/employees`)
-  - **HomeModule.cs**: Root endpoint
+### Employee.Host (ASP.NET Core Web API)
+- **Controllers/**: ASP.NET Core controllers for API endpoints
+  - **AuthController.cs**: Authentication endpoints (`/auth/login`)
+  - **EmployeeController.cs**: Employee CRUD endpoints (`/employees`)
+  - **HomeController.cs**: Root endpoint
 - **Validators/**: FluentValidation validators
-- **Bootstrapper.cs**: StructureMap dependency injection and Nancy configuration
-- **JwtUserIdentity.cs**: Custom user identity for Nancy security
+- **Program.cs**: ASP.NET Core configuration and dependency injection
 
 ### Employee.Tests.Unit (Unit Test Project)
 - **Contracts/**: Tests for data models and utilities
@@ -50,36 +49,42 @@ CREATE TABLE [dbo].[Employees](
 );
 ```
 
-3. Update the connection string in `Employee.Host/Web.config`:
-```xml
-<connectionStrings>
-    <add name="DefaultConnection" connectionString="Your SQL Server Connection String Here" />
-</connectionStrings>
+3. Update the connection string in `Employee.Host/appsettings.json`:
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Your SQL Server Connection String Here"
+  }
+}
 ```
 
 ## Configuration
 
 ### JWT Settings
-Update the following settings in `Employee.Host/Web.config`:
+Update the following settings in `Employee.Host/appsettings.json`:
 
-```xml
-<appSettings>
-    <add key="JwtSecret" value="YourSecretKeyHere" />
-    <add key="JwtIssuer" value="MyEmployeeApi" />
-    <add key="JwtAudience" value="MyEmployeeApi" />
-    <add key="TokenExpiryMinutes" value="60" />
-</appSettings>
+```json
+{
+  "Jwt": {
+    "Secret": "YourSecretKeyHere",
+    "Issuer": "MyEmployeeApi",
+    "Audience": "MyEmployeeApi",
+    "TokenExpiryMinutes": "60"
+  }
+}
 ```
 
 **Important**: Change the `JwtSecret` to a secure, randomly generated key in production.
 
 ## Building and Running
 
-1. Open the solution in Visual Studio (.NET Framework 4.6.1 required)
-2. Restore NuGet packages
-3. Build the solution
-4. Set `Employee.Host` as the startup project
-5. Run the application (default URL: https://localhost:44313/)
+1. Ensure you have .NET 8 SDK installed
+2. Open the solution in Visual Studio or your preferred IDE
+3. Restore NuGet packages: `dotnet restore`
+4. Build the solution: `dotnet build`
+5. Run the application: `dotnet run --project Employee.Host`
+6. The API will be available at: https://localhost:5001 or http://localhost:5000
+7. Swagger UI is available at: https://localhost:5001/swagger
 
 ## API Endpoints
 
@@ -182,13 +187,14 @@ The API returns appropriate HTTP status codes:
 
 ## Package Versions
 
-All packages are locked to specific versions for consistency:
-- Nancy 1.4.4
-- Dapper 2.1.4
-- StructureMap 4.6.1
-- FluentValidation 6.4.1
-- System.IdentityModel.Tokens.Jwt 5.2.2
-- And more (see packages.config files)
+All packages are updated to .NET 8 compatible versions:
+- ASP.NET Core 8.0
+- Dapper 2.1.35
+- Microsoft.Data.SqlClient 5.2.2
+- FluentValidation.AspNetCore 11.3.0
+- System.IdentityModel.Tokens.Jwt 8.1.2
+- xUnit 2.9.2 (for testing)
+- And more (see .csproj files)
 
 ## Testing
 
@@ -207,19 +213,22 @@ All packages are locked to specific versions for consistency:
 3. **Run Tests**:
    ```bash
    # Build solution
-   msbuild MyEmployeeApi.sln
+   dotnet build
    
    # Run all tests
-   vstest.console.exe **\*Tests*.dll
+   dotnet test
+   
+   # Run tests with coverage
+   dotnet test --collect:"XPlat Code Coverage"
    
    # Or use Visual Studio Test Explorer
    ```
 
 ### Test Coverage
 
-- **Unit Tests (~35 tests)**: Password hashing, JWT tokens, validation, data models
-- **Integration Tests (~15 tests)**: API endpoints, authentication, authorization
-- **Total Coverage**: All major functionality and edge cases
+- **Unit Tests**: Password hashing, JWT tokens, validation, data models, services
+- **Integration Tests**: API endpoints, authentication, authorization using ASP.NET Core Test Host
+- **Total Coverage**: All major functionality and edge cases with xUnit and FluentAssertions
 
 See `TestDocumentation.md` for detailed test specifications and coverage reports.
 
@@ -229,5 +238,7 @@ See `TestDocumentation.md` for detailed test specifications and coverage reports
 - JWT tokens contain EmpId, Username, and Role claims
 - Password validation compares hashed values
 - Connection string and JWT configuration are validated at startup
-- Nancy modules use attribute-based routing and dependency injection
-- Comprehensive test suite ensures reliability and security
+- ASP.NET Core controllers use attribute-based routing and built-in dependency injection
+- Comprehensive test suite with xUnit ensures reliability and security
+- Swagger/OpenAPI documentation available in development mode
+- Uses .NET 8 features including nullable reference types and file-scoped namespaces

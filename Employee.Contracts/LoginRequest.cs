@@ -1,9 +1,8 @@
-namespace Employee.Contracts
+namespace Employee.Contracts;
+
+public class LoginRequest
 {
-    public class LoginRequest
-    {
-        public int EmpId { get; set; }
-        
-        public string Password { get; set; }
-    }
+    public int EmpId { get; set; }
+    
+    public string Password { get; set; } = string.Empty;
 }

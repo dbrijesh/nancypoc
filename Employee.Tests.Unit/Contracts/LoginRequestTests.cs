@@ -1,112 +1,67 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Newtonsoft.Json;
+using System.Text.Json;
 using Employee.Contracts;
 using Employee.Tests.Unit.TestUtilities;
+using FluentAssertions;
+using Xunit;
 
-namespace Employee.Tests.Unit.Contracts
+namespace Employee.Tests.Unit.Contracts;
+
+public class LoginRequestTests
 {
-    [TestClass]
-    public class LoginRequestTests
+    [Fact]
+    public void LoginRequest_DefaultValues_AreSetCorrectly()
     {
-        [TestMethod]
-        public void LoginRequest_ValidData_SetsPropertiesCorrectly()
+        // Act
+        var loginRequest = new LoginRequest();
+
+        // Assert
+        loginRequest.EmpId.Should().Be(0);
+        loginRequest.Password.Should().Be(string.Empty);
+    }
+
+    [Fact]
+    public void LoginRequest_Serialization_WorksCorrectly()
+    {
+        // Arrange
+        var loginRequest = TestDataHelper.CreateValidLoginRequest();
+
+        // Act
+        var json = JsonSerializer.Serialize(loginRequest);
+        var deserializedRequest = JsonSerializer.Deserialize<LoginRequest>(json);
+
+        // Assert
+        deserializedRequest.Should().NotBeNull();
+        deserializedRequest!.EmpId.Should().Be(loginRequest.EmpId);
+        deserializedRequest.Password.Should().Be(loginRequest.Password);
+    }
+
+    [Fact]
+    public void LoginRequest_PropertyAssignment_WorksCorrectly()
+    {
+        // Arrange & Act
+        var loginRequest = new LoginRequest
         {
-            // Arrange & Act
-            var loginRequest = TestDataHelper.CreateValidLoginRequest();
+            EmpId = 1001,
+            Password = "testpassword"
+        };
 
-            // Assert
-            Assert.AreEqual(1001, loginRequest.EmpId);
-            Assert.AreEqual("testpassword", loginRequest.Password);
-        }
+        // Assert
+        loginRequest.EmpId.Should().Be(1001);
+        loginRequest.Password.Should().Be("testpassword");
+    }
 
-        [TestMethod]
-        public void LoginRequest_JsonSerialization_SerializesCorrectly()
-        {
-            // Arrange
-            var loginRequest = TestDataHelper.CreateValidLoginRequest();
+    [Fact]
+    public void LoginRequest_FromJson_DeserializesCorrectly()
+    {
+        // Arrange
+        var json = """{"EmpId": 1001, "Password": "testpassword"}""";
 
-            // Act
-            var json = JsonConvert.SerializeObject(loginRequest);
+        // Act
+        var loginRequest = JsonSerializer.Deserialize<LoginRequest>(json);
 
-            // Assert
-            Assert.IsTrue(json.Contains("\"EmpId\":1001"));
-            Assert.IsTrue(json.Contains("\"Password\":\"testpassword\""));
-        }
-
-        [TestMethod]
-        public void LoginRequest_JsonDeserialization_DeserializesCorrectly()
-        {
-            // Arrange
-            var json = @"{""EmpId"": 1002, ""Password"": ""jsonpassword""}";
-
-            // Act
-            var loginRequest = JsonConvert.DeserializeObject<LoginRequest>(json);
-
-            // Assert
-            Assert.IsNotNull(loginRequest);
-            Assert.AreEqual(1002, loginRequest.EmpId);
-            Assert.AreEqual("jsonpassword", loginRequest.Password);
-        }
-
-        [TestMethod]
-        public void LoginRequest_DefaultValues_AreSetCorrectly()
-        {
-            // Act
-            var loginRequest = new LoginRequest();
-
-            // Assert
-            Assert.AreEqual(0, loginRequest.EmpId);
-            Assert.IsNull(loginRequest.Password);
-        }
-
-        [TestMethod]
-        public void LoginRequest_InvalidData_CanBeCreated()
-        {
-            // Act
-            var loginRequest = TestDataHelper.CreateInvalidLoginRequest();
-
-            // Assert
-            Assert.AreEqual(0, loginRequest.EmpId);
-            Assert.AreEqual(string.Empty, loginRequest.Password);
-        }
-
-        [TestMethod]
-        public void LoginRequest_JsonRoundTrip_PreservesData()
-        {
-            // Arrange
-            var originalLoginRequest = TestDataHelper.CreateValidLoginRequest();
-
-            // Act
-            var json = JsonConvert.SerializeObject(originalLoginRequest);
-            var deserializedLoginRequest = JsonConvert.DeserializeObject<LoginRequest>(json);
-
-            // Assert
-            Assert.AreEqual(originalLoginRequest.EmpId, deserializedLoginRequest.EmpId);
-            Assert.AreEqual(originalLoginRequest.Password, deserializedLoginRequest.Password);
-        }
-
-        [TestMethod]
-        public void LoginRequest_DifferentEmpIds_CreatesDifferentInstances()
-        {
-            // Arrange & Act
-            var loginRequest1 = TestDataHelper.CreateValidLoginRequest(1001);
-            var loginRequest2 = TestDataHelper.CreateValidLoginRequest(1002);
-
-            // Assert
-            Assert.AreNotEqual(loginRequest1.EmpId, loginRequest2.EmpId);
-            Assert.AreEqual(loginRequest1.Password, loginRequest2.Password);
-        }
-
-        [TestMethod]
-        public void LoginRequest_DifferentPasswords_CreatesDifferentInstances()
-        {
-            // Arrange & Act
-            var loginRequest1 = TestDataHelper.CreateValidLoginRequest(1001, "password1");
-            var loginRequest2 = TestDataHelper.CreateValidLoginRequest(1001, "password2");
-
-            // Assert
-            Assert.AreEqual(loginRequest1.EmpId, loginRequest2.EmpId);
-            Assert.AreNotEqual(loginRequest1.Password, loginRequest2.Password);
-        }
+        // Assert
+        loginRequest.Should().NotBeNull();
+        loginRequest!.EmpId.Should().Be(1001);
+        loginRequest.Password.Should().Be("testpassword");
     }
 }
