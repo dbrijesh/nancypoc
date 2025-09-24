@@ -1,0 +1,16 @@
+D:\nancypoc\Employee.Services\bin\Debug\net8.0\Employee.Services.deps.json
+D:\nancypoc\Employee.Services\bin\Debug\net8.0\Employee.Services.dll
+D:\nancypoc\Employee.Services\bin\Debug\net8.0\Employee.Services.pdb
+D:\nancypoc\Employee.Services\bin\Debug\net8.0\Employee.Contracts.dll
+D:\nancypoc\Employee.Services\bin\Debug\net8.0\Employee.Contracts.pdb
+D:\nancypoc\Employee.Services\obj\Debug\net8.0\Employee.Services.csproj.AssemblyReference.cache
+D:\nancypoc\Employee.Services\obj\Debug\net8.0\Employee.Services.GeneratedMSBuildEditorConfig.editorconfig
+D:\nancypoc\Employee.Services\obj\Debug\net8.0\Employee.Services.AssemblyInfoInputs.cache
+D:\nancypoc\Employee.Services\obj\Debug\net8.0\Employee.Services.AssemblyInfo.cs
+D:\nancypoc\Employee.Services\obj\Debug\net8.0\Employee.Services.csproj.CoreCompileInputs.cache
+D:\nancypoc\Employee.Services\obj\Debug\net8.0\Employee.Services.sourcelink.json
+D:\nancypoc\Employee.Services\obj\Debug\net8.0\Employee.EADDCEE2.Up2Date
+D:\nancypoc\Employee.Services\obj\Debug\net8.0\Employee.Services.dll
+D:\nancypoc\Employee.Services\obj\Debug\net8.0\refint\Employee.Services.dll
+D:\nancypoc\Employee.Services\obj\Debug\net8.0\Employee.Services.pdb
+D:\nancypoc\Employee.Services\obj\Debug\net8.0\ref\Employee.Services.dll

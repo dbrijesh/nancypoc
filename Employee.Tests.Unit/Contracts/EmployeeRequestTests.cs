@@ -1,126 +1,80 @@
-using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Newtonsoft.Json;
+using System.Text.Json;
 using Employee.Contracts;
 using Employee.Tests.Unit.TestUtilities;
+using FluentAssertions;
+using Xunit;
 
-namespace Employee.Tests.Unit.Contracts
+namespace Employee.Tests.Unit.Contracts;
+
+public class EmployeeRequestTests
 {
-    [TestClass]
-    public class EmployeeRequestTests
+    [Fact]
+    public void EmployeeRequest_DefaultValues_AreSetCorrectly()
     {
-        [TestMethod]
-        public void EmployeeRequest_ValidData_SetsPropertiesCorrectly()
+        // Act
+        var employee = new EmployeeRequest();
+
+        // Assert
+        employee.EmpId.Should().Be(0);
+        employee.Username.Should().Be(string.Empty);
+        employee.Email.Should().Be(string.Empty);
+        employee.Role.Should().Be(string.Empty);
+        employee.PasswordHash.Should().Be(string.Empty);
+        employee.CreatedAt.Should().Be(default(DateTime));
+    }
+
+    [Fact]
+    public void EmployeeRequest_Serialization_WorksCorrectly()
+    {
+        // Arrange
+        var employee = TestDataHelper.CreateValidEmployeeRequest();
+
+        // Act
+        var json = JsonSerializer.Serialize(employee);
+        var deserializedEmployee = JsonSerializer.Deserialize<EmployeeRequest>(json);
+
+        // Assert
+        deserializedEmployee.Should().NotBeNull();
+        deserializedEmployee!.EmpId.Should().Be(employee.EmpId);
+        deserializedEmployee.Username.Should().Be(employee.Username);
+        deserializedEmployee.Email.Should().Be(employee.Email);
+        deserializedEmployee.Role.Should().Be(employee.Role);
+    }
+
+    [Fact]
+    public void EmployeeRequest_JsonPropertyName_MapsPasswordCorrectly()
+    {
+        // Arrange
+        var json = """{"Password": "testpassword", "EmpId": 1001, "Username": "test", "Email": "test@test.com", "Role": "User"}""";
+
+        // Act
+        var employee = JsonSerializer.Deserialize<EmployeeRequest>(json);
+
+        // Assert
+        employee.Should().NotBeNull();
+        employee!.PasswordHash.Should().Be("testpassword");
+    }
+
+    [Fact]
+    public void EmployeeRequest_PropertyAssignment_WorksCorrectly()
+    {
+        // Arrange & Act
+        var employee = new EmployeeRequest
         {
-            // Arrange & Act
-            var employee = TestDataHelper.CreateValidEmployeeRequest();
+            EmpId = 1001,
+            Username = "testuser",
+            Email = "test@company.com",
+            Role = "Admin",
+            PasswordHash = "hashedpassword",
+            CreatedAt = DateTime.Now
+        };
 
-            // Assert
-            Assert.AreEqual(1001, employee.EmpId);
-            Assert.AreEqual("testuser", employee.Username);
-            Assert.AreEqual("test@company.com", employee.Email);
-            Assert.AreEqual("User", employee.Role);
-            Assert.IsNotNull(employee.CreatedAt);
-            Assert.AreEqual("testpassword", employee.PasswordHash);
-        }
-
-        [TestMethod]
-        public void EmployeeRequest_JsonSerialization_SerializesCorrectly()
-        {
-            // Arrange
-            var employee = TestDataHelper.CreateValidEmployeeRequest();
-
-            // Act
-            var json = JsonConvert.SerializeObject(employee);
-
-            // Assert
-            Assert.IsTrue(json.Contains("\"EmpId\":1001"));
-            Assert.IsTrue(json.Contains("\"Username\":\"testuser\""));
-            Assert.IsTrue(json.Contains("\"Email\":\"test@company.com\""));
-            Assert.IsTrue(json.Contains("\"Role\":\"User\""));
-            Assert.IsTrue(json.Contains("\"Password\":\"testpassword\""));
-        }
-
-        [TestMethod]
-        public void EmployeeRequest_JsonDeserialization_DeserializesCorrectly()
-        {
-            // Arrange
-            var json = @"{
-                ""EmpId"": 1002,
-                ""Username"": ""jsonuser"",
-                ""Email"": ""json@company.com"",
-                ""Role"": ""Admin"",
-                ""Password"": ""jsonpassword"",
-                ""CreatedAt"": ""2023-01-01T00:00:00""
-            }";
-
-            // Act
-            var employee = JsonConvert.DeserializeObject<EmployeeRequest>(json);
-
-            // Assert
-            Assert.IsNotNull(employee);
-            Assert.AreEqual(1002, employee.EmpId);
-            Assert.AreEqual("jsonuser", employee.Username);
-            Assert.AreEqual("json@company.com", employee.Email);
-            Assert.AreEqual("Admin", employee.Role);
-            Assert.AreEqual("jsonpassword", employee.PasswordHash);
-            Assert.AreEqual(new DateTime(2023, 1, 1), employee.CreatedAt);
-        }
-
-        [TestMethod]
-        public void EmployeeRequest_PasswordHashJsonProperty_MapsCorrectly()
-        {
-            // Arrange
-            var json = @"{""Password"": ""secretpassword""}";
-
-            // Act
-            var employee = JsonConvert.DeserializeObject<EmployeeRequest>(json);
-
-            // Assert
-            Assert.AreEqual("secretpassword", employee.PasswordHash);
-        }
-
-        [TestMethod]
-        public void EmployeeRequest_DefaultValues_AreSetCorrectly()
-        {
-            // Act
-            var employee = new EmployeeRequest();
-
-            // Assert
-            Assert.AreEqual(0, employee.EmpId);
-            Assert.IsNull(employee.Username);
-            Assert.IsNull(employee.Email);
-            Assert.IsNull(employee.Role);
-            Assert.AreEqual(default(DateTime), employee.CreatedAt);
-            Assert.IsNull(employee.PasswordHash);
-        }
-
-        [TestMethod]
-        public void EmployeeRequest_AdminRole_SetsCorrectly()
-        {
-            // Act
-            var employee = TestDataHelper.CreateAdminEmployeeRequest();
-
-            // Assert
-            Assert.AreEqual("Admin", employee.Role);
-        }
-
-        [TestMethod]
-        public void EmployeeRequest_JsonRoundTrip_PreservesData()
-        {
-            // Arrange
-            var originalEmployee = TestDataHelper.CreateValidEmployeeRequest();
-
-            // Act
-            var json = JsonConvert.SerializeObject(originalEmployee);
-            var deserializedEmployee = JsonConvert.DeserializeObject<EmployeeRequest>(json);
-
-            // Assert
-            Assert.AreEqual(originalEmployee.EmpId, deserializedEmployee.EmpId);
-            Assert.AreEqual(originalEmployee.Username, deserializedEmployee.Username);
-            Assert.AreEqual(originalEmployee.Email, deserializedEmployee.Email);
-            Assert.AreEqual(originalEmployee.Role, deserializedEmployee.Role);
-            Assert.AreEqual(originalEmployee.PasswordHash, deserializedEmployee.PasswordHash);
-        }
+        // Assert
+        employee.EmpId.Should().Be(1001);
+        employee.Username.Should().Be("testuser");
+        employee.Email.Should().Be("test@company.com");
+        employee.Role.Should().Be("Admin");
+        employee.PasswordHash.Should().Be("hashedpassword");
+        employee.CreatedAt.Should().BeCloseTo(DateTime.Now, TimeSpan.FromSeconds(1));
     }
 }

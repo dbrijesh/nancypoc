@@ -1,11 +1,10 @@
 using System.Security.Claims;
 using Employee.Contracts;
 
-namespace Employee.Services.AuthService
+namespace Employee.Services.AuthService;
+
+public interface IJwtTokenService
 {
-    public interface IJwtTokenService
-    {
-        string GenerateToken(EmployeeRequest employee);
-        ClaimsPrincipal ValidateToken(string token);
-    }
+    string GenerateToken(EmployeeRequest employee);
+    ClaimsPrincipal? ValidateToken(string token);
 }

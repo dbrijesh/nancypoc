@@ -1,0 +1,12 @@
+D:\nancypoc\Employee.Contracts\bin\Debug\net8.0\Employee.Contracts.deps.json
+D:\nancypoc\Employee.Contracts\bin\Debug\net8.0\Employee.Contracts.dll
+D:\nancypoc\Employee.Contracts\bin\Debug\net8.0\Employee.Contracts.pdb
+D:\nancypoc\Employee.Contracts\obj\Debug\net8.0\Employee.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+D:\nancypoc\Employee.Contracts\obj\Debug\net8.0\Employee.Contracts.AssemblyInfoInputs.cache
+D:\nancypoc\Employee.Contracts\obj\Debug\net8.0\Employee.Contracts.AssemblyInfo.cs
+D:\nancypoc\Employee.Contracts\obj\Debug\net8.0\Employee.Contracts.csproj.CoreCompileInputs.cache
+D:\nancypoc\Employee.Contracts\obj\Debug\net8.0\Employee.Contracts.sourcelink.json
+D:\nancypoc\Employee.Contracts\obj\Debug\net8.0\Employee.Contracts.dll
+D:\nancypoc\Employee.Contracts\obj\Debug\net8.0\refint\Employee.Contracts.dll
+D:\nancypoc\Employee.Contracts\obj\Debug\net8.0\Employee.Contracts.pdb
+D:\nancypoc\Employee.Contracts\obj\Debug\net8.0\ref\Employee.Contracts.dll
