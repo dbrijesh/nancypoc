@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "2/CC29De7qw=",
+  "success": true,
+  "projectFilePath": "D:\\nancypoc\\Employee.Contracts\\Employee.Contracts.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\pc\\.nuget\\packages\\system.text.json\\8.0.5\\system.text.json.8.0.5.nupkg.sha512"
+  ],
+  "logs": []
+}
